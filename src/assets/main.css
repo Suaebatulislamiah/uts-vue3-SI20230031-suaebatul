@@ -1,0 +1,63 @@
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── CSS Variables ── */
+:root {
+  --bg:        #000207;
+  --surface:   #161922;
+  --card:      #1c2030;
+  --border:    #5a5d69;
+  --accent:    #38e8b5;
+  --accent2:   #ff6b6b;
+  --accent3:   #ffc85c;
+  --text:      #eaebee;
+  --muted:     #cfd1da;
+  --danger:    #ff4d6d;
+  --success:   #38e8b5;
+  --warning:   #ffc85c;
+  --radius:    12px;
+  --shadow:    0 4px 24px rgba(0,0,0,0.4);
+}
+
+/* ── Base ── */
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ── Utility Animations ── */
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slideIn { from { transform: translateX(-10px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* ── Shared Component Styles ── */
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 500;
+}
+.badge-green  { background: rgba(56,232,181,.15); color: var(--accent); }
+.badge-red    { background: rgba(255,77,109,.15);  color: var(--danger); }
+.badge-yellow { background: rgba(255,200,92,.15);  color: var(--warning); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 500;
+  cursor: pointer; border: none; transition: all .2s; font-family: 'Sora', sans-serif;
+}
+.btn-primary { background: var(--accent); color: #0d0f14; }
+.btn-primary:hover { background: #2dcf9e; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(56,232,181,.3); }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-danger { background: rgba(255,77,109,.15); color: var(--danger); border: 1px solid rgba(255,77,109,.3); }
+.btn-danger:hover { background: rgba(255,77,109,.25); }
+.btn-yellow { background: rgba(255,200,92,.15); color: var(--warning); border: 1px solid rgba(255,200,92,.3); }
+.btn-yellow:hover { background: rgba(255,200,92,.25); }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
